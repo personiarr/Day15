@@ -38,3 +38,5 @@ class Ball:
         elif group == "grass:ball":
             self.stopped = True
             self.y = 50 + 10
+        elif group == "zombie:ball" and self.stopped == False:
+            game_world.remove_object(self)
