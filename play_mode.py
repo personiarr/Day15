@@ -44,6 +44,9 @@ def init():
     for ball in balls:
         game_world.add_collision_pairs("boy:ball", None, ball)
     game_world.add_collision_pairs("grass:ball", grass, None)
+    for zombie in zombies:
+        game_world.add_collision_pairs("zombie:ball", zombie, None)
+        game_world.add_collision_pairs("zombie:boy", zombie, None)
 
 def update():
     game_world.update()
