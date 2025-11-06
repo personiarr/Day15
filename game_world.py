@@ -21,7 +21,7 @@ def render():
 
 
 def remove_collision_pairs(o):
-    for group, pairs in collision_pairs.items():
+    for  pairs in collision_pairs.values():
         if o in pairs[0]:
             pairs[0].remove(o)
         if o in pairs[1]:
@@ -31,8 +31,8 @@ def remove_collision_pairs(o):
 def remove_object(o):
     for layer in world:
         if o in layer:
-            remove_collision_pairs(o)
             layer.remove(o)
+            remove_collision_pairs(o)
             return
 
     raise ValueError('Cannot delete non existing object')
@@ -70,8 +70,9 @@ def add_collision_pairs(group, a, b):
 
 def handle_collision():
     for group, pairs in collision_pairs.items():
-        for a in pairs[0]:
-            for b in pairs[1]:
+        a_group, b_group = pairs
+        for a in a_group:
+            for b in b_group:
                 if collide(a, b):
                     a.handle_collision(group, b)
                     b.handle_collision(group, a)
