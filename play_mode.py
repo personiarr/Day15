@@ -30,10 +30,25 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
+    global balls
+    balls = [ Ball(random.randint(200, 1600), 60, 0)for _ in range(20)]
+
+    game_world.add_objects(balls, 1)
+
+    global zombies
+    zombies = [Zombie() for _ in range(5)]
+    game_world.add_objects(zombies, 1)
+
+
+    game_world.add_collision_pairs("boy:ball", boy, None)
+    for ball in balls:
+        game_world.add_collision_pairs("boy:ball", None, ball)
+    game_world.add_collision_pairs("grass:ball", grass, None)
 
 def update():
     game_world.update()
-
+    # boy, ball 충돌 처리
+    game_world.handle_collision()
 
 def draw():
     clear_canvas()
