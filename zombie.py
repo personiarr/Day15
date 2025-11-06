@@ -66,3 +66,5 @@ class Zombie:
                 self.y -= 50
                 if self.size <= 50:
                     game_world.remove_object(self)
+        elif group == "zombie:boy":
+            pass
