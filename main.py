@@ -7,3 +7,4 @@ open_canvas(1600, 600)
 game_framework.run(start_mode)
 close_canvas()
 
+#Drill#11 - 2022182040 최현우
